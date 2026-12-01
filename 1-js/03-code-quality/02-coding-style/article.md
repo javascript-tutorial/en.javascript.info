@@ -312,11 +312,11 @@ Most linters are integrated with many popular editors: just enable the plugin in
 For instance, for ESLint you should do the following:
 
 1. Install [Node.js](https://nodejs.org/).
-2. Install ESLint in your project with the command `npm install --save-dev eslint` (npm is a JavaScript package installer).
-3. Create a config file named `eslint.config.js` in the root of your JavaScript project (in the folder that contains all your files). Running `npm init @eslint/config@latest` generates one for you.
+2. Install ESLint and the packages used by the config below with the command `npm install --save-dev eslint @eslint/js globals` (npm is a JavaScript package installer). If your project has no `package.json` yet, run `npm init -y` first.
+3. Create a config file named `eslint.config.mjs` in the root of your JavaScript project (in the folder that contains all your files). Alternatively, running `npm init @eslint/config@latest` generates a config for you.
 4. Install/enable the plugin for your editor that integrates with ESLint. The majority of editors have one.
 
-Here's an example of an `eslint.config.js` file:
+Here's an example of an `eslint.config.mjs` file:
 
 ```js
 import js from "@eslint/js";
@@ -336,6 +336,8 @@ export default defineConfig([
   },
 ]);
 ```
+
+The `.mjs` extension tells Node.js that the file is an ES module, so `import`/`export` work regardless of the project type. In a project with `"type": "module"` in `package.json`, the file can also be named `eslint.config.js`.
 
 Here `js.configs.recommended` is the set of rules recommended by ESLint, which the configuration is based on. After that, we specify our own.
 
