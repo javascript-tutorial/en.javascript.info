@@ -1,0 +1,26 @@
+body {
+  font: 14px/1.5 sans-serif;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  /* the tutorial puts its buttons over the top right corner */
+  margin: 0 64px 0 0;
+}
+
+button {
+  font: inherit;
+  margin: 2px 0;
+}
+
+p {
+  margin: 8px 0;
+}
+
+#log {
+  height: 7.5em; /* 5 lines */
+  overflow: auto;
+  border: 1px solid #666;
+  padding: 0 6px;
+}
