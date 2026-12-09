@@ -1,7 +1,7 @@
 
-The root of the problem is that `Promise.all` immediately rejects when one of its promises rejects, but it do nothing to cancel the other promises.
+The root of the problem is that `Promise.all` immediately rejects when one of its promises rejects, but it does nothing to cancel the other promises.
 
-In our case, the second query fails, so `Promise.all` rejects, and the `try...catch` block catches this error.Meanwhile, other promises are *not affected* - they independently continue their execution. In our case, the third query throws an error of its own after a bit of time. And that error is never caught, we can see it in the console.
+In our case, the second query fails, so `Promise.all` rejects, and the `try...catch` block catches this error. Meanwhile, other promises are *not affected* - they independently continue their execution. In our case, the third query throws an error of its own after a bit of time. And that error is never caught, we can see it in the console.
 
 The problem is especially dangerous in server-side environments, such as Node.js, when an uncaught error may cause the process to crash.
 
@@ -84,7 +84,7 @@ Now `await customPromiseAllWait(...)` will stall the execution until all queries
 
 This is a more reliable approach, as it guarantees a predictable execution flow.
 
-Lastly, if we'd like to process all errors, we can use either use `Promise.allSettled` or write a wrapper around it to gathers all errors in a single [AggregateError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError) object and rejects with it.
+Lastly, if we'd like to process all errors, we can either use `Promise.allSettled` or write a wrapper around it to gather all errors in a single [AggregateError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError) object and reject with it.
 
 ```js
 // wait for all promises to settle
