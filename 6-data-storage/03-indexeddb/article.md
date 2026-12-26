@@ -727,12 +727,12 @@ request.onsuccess = function() {
 
 Adding `onsuccess/onerror` to every request is quite a cumbersome task. Sometimes we can make our life easier by using event delegation, e.g. set handlers on the whole transactions, but `async/await` is much more convenient.
 
-Let's use a thin promise wrapper <https://github.com/jakearchibald/idb> further in this chapter. It creates a global `idb` object with [promisified](info:promisify) IndexedDB methods.
+The examples in this chapter use [version 3.0.2 of the idb wrapper](https://github.com/jakearchibald/idb/tree/v3.0.2). It creates a global `idb` object with [promisified](info:promisify) IndexedDB methods. In this version, `idb.openDb` takes an upgrade callback as its third argument.
 
 Then, instead of `onsuccess/onerror` we can write like this:
 
 ```js
-let db = await idb.openDB('store', 1, db => {
+let db = await idb.openDb('store', 1, db => {
   if (db.oldVersion == 0) {
     // perform the initialization
     db.createObjectStore('books', {keyPath: 'id'});
