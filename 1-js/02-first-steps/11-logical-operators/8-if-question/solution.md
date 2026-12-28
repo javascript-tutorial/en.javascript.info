@@ -12,9 +12,9 @@ if (-1 || 0) alert( 'first' );
 if (-1 && 0) alert( 'second' );
 
 // Executes
-// Operator && has a higher precedence than ||
-// so -1 && 1 executes first, giving us the chain:
-// null || -1 && 1  ->  null || 1  ->  1
+// && has higher precedence than ||, so we have null || (-1 && 1).
+// We evaluate null first. It's falsy, so || evaluates -1 && 1.
+// Since -1 is truthy, && returns 1.
 if (null || -1 && 1) alert( 'third' );
 ```
 
