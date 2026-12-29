@@ -212,11 +212,15 @@ alert( document.head.nextSibling ); // HTMLBodyElement
 alert( document.body.previousSibling ); // HTMLHeadElement
 ```
 
+In the HTML above, `</head>` and `<body>` are right next to each other. Try putting a line break between them. Now `document.head.nextSibling` and `document.body.previousSibling` both point to the text node containing that line break. How can we skip it?
+
 ## Element-only navigation
 
 Navigation properties listed above refer to *all* nodes. For instance, in `childNodes` we can see both text nodes, element nodes, and even comment nodes if they exist.
 
 But for many tasks we don't want text or comment nodes. We want to manipulate element nodes that represent tags and form the structure of the page.
+
+For example, `document.head.nextElementSibling` still returns `<body>`, and `document.body.previousElementSibling` returns `<head>`, even with a line break between them.
 
 So let's see more navigation links that only take *element nodes* into account:
 
